@@ -1,0 +1,28 @@
+# ==========================================
+# ESPECIFICAÇÃO DE DOMÍNIO GERADA AUTONOMICAMENTE
+# Origem: Mainframe Monolito -> Bloco B2 (2 LOC condensadas)
+# ==========================================
+id_servico: "srv-processa-transacao"
+dominio_estrategico: "FATURAMENTO"
+tipo_processamento: "Sincrono / Transacional"
+
+interface_contrato:
+  openapi_version: "3.0.0"
+  endpoints:
+    - path: "/api/v1/faturamentos/processa/transacao"
+      method: "POST"
+      input_schema:
+        id_transacao: "string (PIC X(36))"
+        valor_total: "decimal (PIC 9(12)V99)"
+      output_schema:
+        status_transacao: "string"
+
+regras_de_negocio_bdd:
+  - cenario: "Processamento padrão do fluxo PROCESSA-TRANSACAO"
+    given: "O serviço upstream acionou PROCESSA-TRANSACAO"
+    when: "A lógica legado for validada com sucesso"
+    then: "Execute as rotinas matemáticas mapeadas"
+    and: "Acione as dependências downstream do grafo"
+
+dependencias_arquiteturais:
+  - chama_servico_interno: "srv-inicio-rotina" # Aresta extraída do Grafo Matemático

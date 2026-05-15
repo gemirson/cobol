@@ -1,0 +1,4 @@
+google-generativeai>=0.5.0
+pytest>=7.0.0
+networkx>=3.0
+GraphRicciCurvature>=0.5.3

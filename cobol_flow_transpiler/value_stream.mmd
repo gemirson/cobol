@@ -1,0 +1,16 @@
+flowchart TD
+
+    subgraph PAGAMENTO["Domínio: PAGAMENTO"]
+        direction TB
+        B1(["INICIO-ROTINA\n(3 LOC)"])
+    end
+
+    subgraph FATURAMENTO["Domínio: FATURAMENTO"]
+        direction TB
+        B2(["PROCESSA-TRANSACAO\n(2 LOC)"])
+    end
+        B3(["FIM-PROGRAMA\n(1 LOC)"])
+
+    %% Fluxo Topológico
+    B1 --> B2
+    B2 -.->|Back-edge| B1
